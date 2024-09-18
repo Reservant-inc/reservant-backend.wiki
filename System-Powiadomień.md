@@ -53,6 +53,8 @@ public async Task NotifyNewRestaurantReview(
 }
 ```
 
+Parametr `photoFileName`, to nazwa zdjęcia, które będzie wyświetlane zboku w UI.
+
 ### 3. Wywołujemy metodę fabryczną w odpowiednim miejscu
 
 ```cs
