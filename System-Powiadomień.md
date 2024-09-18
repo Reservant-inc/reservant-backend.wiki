@@ -4,6 +4,11 @@
 
 W pliku `Models/NotificationDetails.cs` dodajemy model detali dla nowego typu powiadomienia.
 
+**Co ma być w detalach?** Informacja do wyświetlenia na liście powiadomień. Na przykład, nazwy i ID
+powiązanych obiektów (dla przeniesienia użytkownika do odpowiedniej strony po kliknięciu). Detale są
+zapisywane w postaci JSON w bazie danych, więc trzeba uważać, żeby podawać tylko niezbędne dane.
+Nie używamy tu klas ani nie podajemy tu zdjęć!
+
 Na przykład:
 
 ```cs
@@ -11,13 +16,11 @@ public class NotificationNewRestaurantReview : NotificationDetails
 {
     public required int RestaurantId { get; init; }
     public required string RestaurantName { get; init; }
-    public required string? RestaurantLogo { get; init; }
     public required int ReviewId { get; init; }
     public required int Stars { get; init; }
     public required string? Contents { get; init; }
     public required string AuthorId { get; init; }
     public required string AuthorName { get; init; }
-    public required string? AuthorPhoto { get; init; }
 }
 ```
 
@@ -40,14 +43,13 @@ public async Task NotifyNewRestaurantReview(
         {
             RestaurantId = review.Restaurant.Id,
             RestaurantName = review.Restaurant.Name,
-            RestaurantLogo = uploadService.GetPathForFileName(review.Restaurant.LogoFileName),
             ReviewId = review.Id,
             Stars = review.Stars,
             Contents = review.Contents,
             AuthorId = review.AuthorId,
             AuthorName = review.Author.FullName,
-            AuthorPhoto = uploadService.GetPathForFileName(review.Author.PhotoFileName),
-        });
+        },
+        photoFileName: review.Restaurant.LogoFileName);
 }
 ```
 
