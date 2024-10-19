@@ -40,7 +40,9 @@ CreateMap<Restaurant, RestaurantSummaryVM>()
     .MapMemberFrom(dto => dto.IsVerified,
         restaurant => restaurant.VerifierId != null)
     .MapMemberFrom(dto => dto.Rating,
-        restaurant => restaurant.Reviews.Average(review => (double?)review.Stars) ?? 0);
+        restaurant => restaurant.Reviews.Average(review => (double?)review.Stars) ?? 0)
+    .MapMemberFrom(dto => dto.Tags,
+        restaurant => restaurant.Tags.Select(tag => tag.Name)); // Nie musimy dawać .ToList()
 ```
 
 Dla propertiesów zawierających ścieżki do plików, jest oddzielna metoda:
